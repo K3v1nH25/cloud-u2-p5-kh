@@ -61,6 +61,19 @@ resource "aws_vpc_security_group_ingress_rule" "regla_entrada_efs" {
     referenced_security_group_id = aws_security_group.mi_sg_efs_instancias-14.id
 }
 
-
 #Salida
 #No se requiere reglas de salida
+
+resource "aws_instance" "instancias_efs" {
+  count                       = var.cantidad_instancias
+  ami                         = var.ami_id
+  instance_type               = var.tipo_instancia
+  key_name                    = var.key_name
+  subnet_id                   = "subnet-014b02598058ba472"
+  vpc_security_group_ids      = [aws_security_group.mi_sg_efs_instancias-14.id]
+  associate_public_ip_address = true
+
+  tags = {
+    Name = "instancia-efs-kh-${count.index + 1}"
+  }
+}
