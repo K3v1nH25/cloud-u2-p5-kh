@@ -77,3 +77,11 @@ resource "aws_instance" "instancias_efs" {
     Name = "instancia-efs-kh-${count.index + 1}"
   }
 }
+
+resource "aws_efs_file_system" "mi_efs" {
+  creation_token = "mi-efs-terraform"
+  performance_mode = "generalPurpose"
+  tags = {
+    Name = "mi-efs-terraform"
+  }
+}
