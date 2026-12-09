@@ -20,5 +20,5 @@ variable "clave_privada" {
 
 variable "instancias" {
   type = number
-  default = 4
+  default = 3
 }
